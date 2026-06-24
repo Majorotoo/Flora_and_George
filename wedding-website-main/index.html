@@ -254,6 +254,32 @@
           margin-bottom: 8px;
           padding: 18px 16px;
         }
+        /* Opener overlay mobile adjustments */
+        .opener-image {
+          max-height: 60vh;
+        }
+        .opener-text {
+          font-size: 24px;
+        }
+        .click-hint {
+          font-size: 14px;
+        }
+      }
+      /* Tablet and medium screens */
+      @media (max-width: 768px) {
+        .couple-title {
+          font-size: 36px;
+        }
+        .subtitle {
+          font-size: 19px;
+        }
+        .program-card {
+          padding: 18px;
+        }
+        footer {
+          font-size: 15px;
+          padding: 15px;
+        }
       }
       /* Targets very small phones (like iPhone SE) and makes the layout vertical */
       @media (max-width: 400px) {
@@ -277,6 +303,20 @@
         .program-card {
           padding: 15px;
         }
+        /* Opener overlay for very small screens */
+        .opener-image {
+          max-width: 95%;
+          max-height: 50vh;
+          border-radius: 15px;
+        }
+        .opener-text {
+          font-size: 20px;
+          margin-top: 20px;
+        }
+        .click-hint {
+          font-size: 13px;
+          margin-top: 10px;
+        }
         /* Force session and time to stack vertically */
         .program-item {
           flex-direction: column;
@@ -287,6 +327,30 @@
           text-align: left;
           min-width: auto;
         }
+        /* Session column mobile optimization */
+        .session-col {
+          flex-basis: 100%;
+          font-size: 14px;
+        }
+        /* Footer mobile optimization */
+        footer {
+          font-size: 14px;
+          padding: 12px;
+        }
+        /* Reduce bubble size on very small screens */
+        .bubble {
+          font-size: 18px;
+        }
+        .bubble:nth-child(1) { width: 60px; height: 60px; }
+        .bubble:nth-child(2) { width: 30px; height: 30px; }
+        .bubble:nth-child(3) { width: 45px; height: 45px; }
+        .bubble:nth-child(4) { width: 25px; height: 25px; }
+        .bubble:nth-child(5) { width: 40px; height: 40px; }
+        .bubble:nth-child(6) { width: 55px; height: 55px; }
+        .bubble:nth-child(7) { width: 28px; height: 28px; }
+        .bubble:nth-child(8) { width: 42px; height: 42px; }
+        .bubble:nth-child(9) { width: 35px; height: 35px; }
+        .bubble:nth-child(10) { width: 50px; height: 50px; }
       }
 
       /* small decorative flourish */
@@ -567,13 +631,24 @@
         }, 800);
       }
 
-      // optional small snippet: check that background image exists
+      // Check that background image exists
       (function () {
         const img = new Image();
         img.src = "Pic/IMG_5560.JPG.jpeg";
         img.onerror = () => {
           console.warn(
             "Background image (Pic/IMG_5560.JPG.jpeg) not found in the same folder. Please add it next to index.html."
+          );
+        };
+      })();
+
+      // Check that opener image exists
+      (function () {
+        const img = new Image();
+        img.src = "Pic/WhatsApp Image 2026-06-24 at 9.55.13 PM.jpeg";
+        img.onerror = () => {
+          console.warn(
+            "Opener image (Pic/WhatsApp Image 2026-06-24 at 9.55.13 PM.jpeg) not found in the same folder. Please add it next to index.html."
           );
         };
       })();
