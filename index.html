@@ -28,7 +28,34 @@
         color: #2b2b2b;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
-        background: #111;
+        background: transparent;
+        position: relative;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url("Pic/IMG_5560.JPG.jpeg");
+        background-size: cover;
+        background-position: center top;
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+        filter: saturate(0.9) contrast(0.9) blur(2px);
+        transform: scale(1);
+        z-index: -1;
+      }
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(201, 162, 39, 0.08),
+          rgba(232, 197, 71, 0.05)
+        );
+        z-index: -1;
+        pointer-events: none;
+        mix-blend-mode: overlay;
       }
 
       /* Fullscreen hero with couple image */
@@ -40,48 +67,19 @@
         justify-content: center;
         padding: 48px 20px 60px 20px; /* Adjusted padding for better mobile spacing */
         overflow: hidden;
-        background: linear-gradient(
-          180deg,
-          rgba(10, 8, 14, 0.45),
-          rgba(10, 8, 14, 0.45)
-        );
-      }
-      .hero::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background-image: url("Pic/IMG_5560.JPG.jpeg");
-        background-size: cover;
-        background-position: center top;
-        filter: saturate(0.9) contrast(0.9) blur(2px);
-        transform: scale(1);
-        z-index: 0;
-      }
-      /* subtle decorative overlay */
-      .hero::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(
-          135deg,
-          rgba(201, 162, 39, 0.18),
-          rgba(232, 197, 71, 0.12)
-        );
-        z-index: 1;
-        pointer-events: none;
-        mix-blend-mode: overlay;
       }
 
       /* center container */
       .container {
         width: 100%;
         max-width: var(--card-width);
-        z-index: 2;
+        z-index: 10;
         display: grid;
         grid-template-columns: 1fr 420px;
         gap: 28px;
         align-items: start;
         align-content: center;
+        position: relative;
       }
 
       /* left: title & invitation */
@@ -97,13 +95,9 @@
         /* glass look */
         backdrop-filter: blur(8px) saturate(120%);
         -webkit-backdrop-filter: blur(8px) saturate(120%);
-        background: linear-gradient(
-          180deg,
-          rgba(255, 255, 255, var(--glass-alpha)),
-          rgba(255, 255, 255, 0.12)
-        );
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        box-shadow: 0 10px 40px rgba(6, 6, 8, 0.5);
+        background: rgba(255, 255, 255, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 10px 40px rgba(6, 6, 8, 0.3);
       }
       .couple-title {
         font-family: "Playfair Display", serif;
@@ -137,13 +131,9 @@
         padding: 22px;
         backdrop-filter: blur(8px) saturate(120%);
         -webkit-backdrop-filter: blur(8px) saturate(120%);
-        background: linear-gradient(
-          180deg,
-          rgba(255, 255, 255, var(--glass-alpha)),
-          rgba(255, 255, 255, 0.12)
-        );
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        box-shadow: 0 10px 40px rgba(6, 6, 8, 0.5);
+        background: rgba(255, 255, 255, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 10px 40px rgba(6, 6, 8, 0.3);
       }
       .program-head {
         display: flex;
@@ -280,6 +270,22 @@
           font-size: 15px;
           padding: 15px;
         }
+        /* Additional sections mobile */
+        .additional-sections {
+          padding: 0 15px;
+          margin-top: 30px;
+        }
+        .section-card {
+          padding: 20px;
+          margin-bottom: 20px;
+        }
+        .section-title {
+          font-size: 20px;
+        }
+        .section-list li {
+          font-size: 15px;
+          padding: 10px 0;
+        }
       }
       /* Targets very small phones (like iPhone SE) and makes the layout vertical */
       @media (max-width: 400px) {
@@ -337,6 +343,22 @@
           font-size: 14px;
           padding: 12px;
         }
+        /* Additional sections very small screens */
+        .additional-sections {
+          padding: 0 10px;
+          margin-top: 25px;
+        }
+        .section-card {
+          padding: 16px;
+          margin-bottom: 16px;
+        }
+        .section-title {
+          font-size: 18px;
+        }
+        .section-list li {
+          font-size: 14px;
+          padding: 8px 0;
+        }
         /* Reduce bubble size on very small screens */
         .bubble {
           font-size: 18px;
@@ -367,12 +389,71 @@
         font-size: 25px;
       }
 
+      /* Additional sections styling */
+      .additional-sections {
+        margin-top: 40px;
+        padding: 0 20px;
+        max-width: var(--card-width);
+        margin-left: auto;
+        margin-right: auto;
+        position: relative;
+        z-index: 10;
+      }
+      .section-card {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(8px) saturate(120%);
+        -webkit-backdrop-filter: blur(8px) saturate(120%);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 18px;
+        padding: 28px;
+        margin-bottom: 28px;
+        box-shadow: 0 10px 40px rgba(6, 6, 8, 0.3);
+      }
+      .section-title {
+        font-family: "Playfair Display", serif;
+        font-size: 24px;
+        color: #fff;
+        margin: 0 0 20px 0;
+        letter-spacing: 0.6px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .section-title::before {
+        content: "";
+        width: 4px;
+        height: 28px;
+        background: linear-gradient(180deg, var(--accent), var(--accent-2));
+        border-radius: 2px;
+      }
+      .section-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .section-list li {
+        color: #2b2b2b;
+        font-size: 16px;
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        line-height: 1.5;
+      }
+      .section-list li:last-child {
+        border-bottom: none;
+      }
+      .section-list li::before {
+        content: "•";
+        color: var(--accent);
+        font-weight: bold;
+        margin-right: 12px;
+      }
+
       /* Floating bubbles animation */
       .bubbles {
         position: absolute;
         inset: 0;
         overflow: hidden;
-        z-index: 1;
+        z-index: 5;
         pointer-events: none;
       }
       .bubble {
@@ -603,6 +684,42 @@
         </aside>
       </div>
     </main>
+
+    <!-- Additional Sections -->
+    <div class="additional-sections">
+      <!-- Officiating Ministers -->
+      <div class="section-card">
+        <h2 class="section-title">Officiating Ministers</h2>
+        <ul class="section-list">
+          <li>Rev. Mark Obeng</li>
+          <li>Rev. Richard Osei-wusu</li>
+          <li>Ps. James Baah</li>
+          <li>Ps. Eric Kumah</li>
+          <li>Mr. Ignatius Amenfi Gaisie (Past Steward of Methodist Church Ghana - North Kaneshie Circuit)</li>
+        </ul>
+      </div>
+
+      <!-- Order of Photography -->
+      <div class="section-card">
+        <h2 class="section-title">📸 Order of Photography</h2>
+        <ul class="section-list">
+          <li>Officiating Ministers</li>
+          <li>Groom's Family</li>
+          <li>Bride's Family</li>
+          <li>Tagoe Sisters and Tagoe Band</li>
+          <li>Assemblies of God Church Members</li>
+          <li>Anointed Royals</li>
+          <li>Groom's Friends</li>
+          <li>Bride's Friends</li>
+          <li>Old Students of St. George's Int. Sch.</li>
+          <li>Swesconians</li>
+          <li>Old Students of Kumasi Wesley Girls' High School (Krofrom)</li>
+          <li>School of Performing Arts, University of Ghana</li>
+          <li>University of Energy and Natural Resources (UENR)</li>
+        </ul>
+      </div>
+    </div>
+
     <footer
       style="
         background-color: #c9a227;
@@ -610,6 +727,8 @@
         color: rgb(245, 245, 245);
         padding: 18px;
         text-align: center;
+        position: relative;
+        z-index: 10;
       "
     >
       &copy; 2026 Flora &amp; George Wedding. Developed by Samuel Otoo(Major
